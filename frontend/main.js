@@ -1,4 +1,4 @@
-import { drawResultValues, showError, textInput, removeError, showLoading, removeLoading, hideResults } from "./ui.js";
+import { drawResultValues, showError, textInput, clearInput, removeError, showLoading, removeLoading, hideResults } from "../ui.js";
 import { getWordAndCharCount, ServerError } from "./api.js";
 
 const form = document.querySelector(".notes-form");
@@ -20,6 +20,7 @@ form.addEventListener("submit", async (event) => {
         const wordAndCharCount = await getWordAndCharCount(trimmedInput);
         drawResultValues(wordAndCharCount.word_count, wordAndCharCount.char_count);
 
+        clearInput();
     } catch (error) {
         if (error instanceof ServerError) {
             showError("The server api has a problem. Please try again later!");

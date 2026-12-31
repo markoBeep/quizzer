@@ -32,5 +32,5 @@ export function removeLoading() {
 }
 
 export function clearInput() {
-    textInput.textContent = "";
+    textInput.value = "";
 }
