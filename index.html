@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./main.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Study assistant</h1>
+        <p class="intro">Paste your lecture notes and see how much you have to learn.</p>
+
+        <form class="notes-form">
+            <label for="notes-input">Your notes</label>
+            <textarea id="notes-input" rows="9" placeholder="Paste or type your notes here"></textarea>
+            <div class="form-footer">
+                <button class="submit-btn" type="submit">Count words</button>
+                <!-- Both stay invisible as long as they are empty -->
+                <p class="loading" role="status"></p>
+                <p class="error" role="alert"></p>
+            </div>
+        </form>
+
+        <!-- Remove the "hidden" attribute to show the results -->
+        <section class="results" aria-label="Results" hidden>
+            <div class="card card-words">
+                <p class="card-value word-count"></p>
+                <p class="card-label">words</p>
+            </div>
+            <div class="card card-chars">
+                <p class="card-value char-count"></p>
+                <p class="card-label">characters</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

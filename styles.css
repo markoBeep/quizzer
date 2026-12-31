@@ -1,0 +1,160 @@
+/* Colours */
+:root {
+    --background: #f4ede3;
+    --surface: #fffcf7;
+    --border: #d9cbb8;
+    --border-strong: #978069;
+    --text: #3a2e25;
+    --text-soft: #6f5e50;
+    --brown: #76583f;
+    --brown-dark: #5c4330;
+    --error-background: #f3dcd2;
+    --error-text: #83301f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Makes sure "hidden" also works on elements with their own display value */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    padding: clamp(2rem, 8vw, 6rem) 1.25rem;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 42rem;
+    margin-inline: auto;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.intro {
+    margin-block: 0.5rem 2.5rem;
+    color: var(--text-soft);
+}
+
+/* Form */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+#notes-input {
+    display: block;
+    width: 100%;
+    min-height: 10rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+}
+
+#notes-input::placeholder {
+    color: var(--text-soft);
+    opacity: 1;
+}
+
+.form-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+}
+
+.submit-btn {
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--brown);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: var(--brown-dark);
+}
+
+.submit-btn:disabled {
+    background-color: var(--border);
+    color: var(--text-soft);
+    cursor: not-allowed;
+}
+
+/* Clearly visible when using the keyboard */
+#notes-input:focus-visible {
+    border-color: var(--brown);
+    outline: 2px solid var(--brown);
+    outline-offset: 0;
+}
+
+.submit-btn:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 3px;
+}
+
+/* Messages */
+.loading:empty,
+.error:empty {
+    display: none;
+}
+
+.loading {
+    color: var(--text-soft);
+}
+
+.error {
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    background-color: var(--error-background);
+    color: var(--error-text);
+}
+
+/* Results */
+.results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2.5rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--border);
+}
+
+.result + .result {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border);
+}
+
+.result-value {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.result-label {
+    color: var(--text-soft);
+}
