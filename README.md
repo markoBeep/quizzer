@@ -1,4 +1,4 @@
-# Study Assistant
+# Quizzer
 
 A web app that will turn lecture notes into a summary and quiz questions.
 
